@@ -6,11 +6,13 @@ A support bot closes a refund request on Monday. The customer calls on Friday. T
 
 Use this free, dependency-free Node.js command to find candidate repeat contacts across two de-identified CSV files. It runs locally, reads only the two paths you provide and prints aggregate JSON. Review the source before running it. No account, API key or package installation is needed.
 
+**[Try a 24/48/72-hour follow-up check](field-test/README.md)** · One customer has two orders. At 24 hours, matching by customer flags 15 minutes of work. Matching by the shared order key rules it out. Use `node field-test/verify.mjs ./recontact-preview.mjs` after inspecting both files. All examples are synthetic.
+
 ![Sample after two confirmed matches and one unrelated ticket](preview.png)
 
 ## Use it as an agent skill
 
-[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.2.0/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
+[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
 
 For the synthetic example, ask your assistant to use `$recontact-ledger` with its included CSV files, a 14-day window ending 2026-10-31T23:59:59Z, and a labor rate of $48/hour. Request aggregate output only. For real files, first check that your assistant is approved to access them. Running a local command does not prevent your assistant from relaying results to a hosted model.
 
@@ -48,7 +50,7 @@ Use only data you have permission to process. Remove names, contact details, fre
 - `resolution_id,customer_key,topic,resolved_at,ai_fee_usd` identifies an AI resolution and any known attributable USD fee.
 - `ticket_id,customer_key,topic,opened_at,human_minutes,channel` describes a later ticket with human involvement. Use actual labor minutes. Blank amounts remain unknown.
 - `--as-of` is the common data cutoff. All times need ISO 8601 with Z or an explicit offset. Rows after the cutoff are rejected.
-- `--window` takes 7, 14 or 30 complete 24-hour days. `--hourly` is a USD labor rate. Amounts are nonnegative decimals with at most two fractional digits.
+- `--window` takes 1, 2, 3, 7, 14 or 30 complete 24-hour days. `--hourly` is a USD labor rate. Amounts are nonnegative decimals with at most two fractional digits.
 
 Use unique, case-sensitive IDs. Identical duplicates collapse, conflicts stop the run. Match each later ticket to the closest strictly earlier resolution with the same key and normalized topic in the window. Equal-time ties stay out. Only eligible resolutions with a complete observation window contribute to rates and costs.
 

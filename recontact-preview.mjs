@@ -357,8 +357,8 @@ function audit(options = {}) {
     ledgerFail("INVALID_OPTIONS", "Supply reconciliation settings.");
   }
   const { resolvedCsv, followupCsv, asOf, windowDays, hourlyRate, decisions = {}, maxRows = 1e5 } = options;
-  if (![7, 14, 30, "7", "14", "30"].includes(windowDays)) {
-    ledgerFail("INVALID_WINDOW", "Choose 7, 14 or 30 days.", "options", null, "windowDays");
+  if (![1, 2, 3, 7, 14, 30].some((days) => windowDays === days || windowDays === String(days))) {
+    ledgerFail("INVALID_WINDOW", "Choose 1, 2, 3, 7, 14 or 30 days.", "options", null, "windowDays");
   }
   const windowMs = Number(windowDays) * ledgerDayMs;
   const cutoff = ledgerInstant(asOf, "options", null, "asOf");

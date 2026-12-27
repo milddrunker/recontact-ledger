@@ -1,6 +1,6 @@
 ---
 name: recontact-ledger
-description: Match AI support resolutions with subsequent human tickets across two local, de-identified CSV exports. Use for seven-, fourteen- or thirty-day recontact rates, repeat work and labor cost scenarios. Requires a shared customer key, aligned topics and an explicit data cutoff.
+description: Match AI support resolutions with subsequent human tickets across two local, de-identified CSV exports. Use for 24-, 48- or 72-hour and 7-, 14- or 30-day recontact rates, repeat work and labor cost scenarios. Requires a shared customer key, aligned topics and an explicit data cutoff.
 ---
 
 # Recontact Ledger
@@ -9,14 +9,14 @@ Use the bundled Node.js 22.13+ script in an approved local environment. Pass the
 
 ## Inputs
 
-Take the common data-through instant, a 7, 14 or 30 day window, and the loaded labor cost per hour in USD from the operator or accompanying data. Ask for missing assumptions that affect the requested result. For counts only, use an explicit zero hourly rate and omit all cost conclusions. Never infer coverage from the most recent event.
+Take the common data-through instant, a window of 1, 2, 3, 7, 14 or 30 complete 24-hour days, and the loaded labor cost per hour in USD from the operator or accompanying data. Ask for missing assumptions that affect the requested result. For counts only, use an explicit zero hourly rate and omit all cost conclusions. Never infer coverage from the most recent event.
 
 Use prepared UTF-8 CSVs with these headers. The limit per file is 250 data rows, 2 MiB and 256 columns.
 
 - AI resolutions use `resolution_id,customer_key,topic,resolved_at,ai_fee_usd`.
 - Later human tickets use `ticket_id,customer_key,topic,opened_at,human_minutes,channel`.
 
-Use pseudonymous keys that agree across sources and short topic labels. Remove notes and direct identifiers before processing. Times require ISO 8601 with a zone. Blank costs or minutes mean unknown. Leave the original files unchanged.
+Use pseudonymous keys that agree across sources and short topic labels. Where two orders share one customer and topic, consider a stable pseudonym for the customer and order pair. Report that narrower scope. Keep uncertain cases pending. Remove notes and direct identifiers before processing. Times require ISO 8601 with a zone. Blank costs or minutes mean unknown. Leave the original files unchanged.
 
 ## Run
 
