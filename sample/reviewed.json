@@ -1,0 +1,54 @@
+{
+  "format": "recontact-ledger/1",
+  "asOf": "2026-10-31T23:59:59.000Z",
+  "windowDays": 14,
+  "hourlyRateUSD": 48,
+  "summary": {
+    "resolutions": 17,
+    "followups": 7,
+    "duplicateResolutions": 0,
+    "duplicateFollowups": 0,
+    "matchedTickets": 5,
+    "unmatchedTickets": 2,
+    "ambiguousTickets": 0,
+    "complete": 16,
+    "immature": 1,
+    "unassessable": 0,
+    "confirmedTickets": 2,
+    "pendingTickets": 2,
+    "unrelatedTickets": 1,
+    "confirmedResolutions": 2,
+    "pendingResolutions": 2,
+    "unrelatedResolutions": 1,
+    "noCandidateResolutions": 11,
+    "unknownFees": 0,
+    "unknownMinutes": 0,
+    "confirmedRate": 0.125,
+    "possibleRate": 0.25,
+    "aiFees": 15.84,
+    "confirmedMinutes": 30,
+    "pendingMinutes": 25,
+    "confirmedLabor": 24,
+    "possibleLabor": 44,
+    "knownCost": 39.84,
+    "possibleCost": 59.84
+  },
+  "warnings": [
+    {
+      "code": "IMMATURE_RESOLUTIONS",
+      "count": 1,
+      "message": "Open observation windows were excluded from cohort totals."
+    },
+    {
+      "code": "UNMATCHED_TICKETS",
+      "count": 2,
+      "message": "Tickets without a matching prior resolution in the window were left out."
+    }
+  ],
+  "interpretation": [
+    "Only eligible resolutions with complete observation windows contribute to costs and rates.",
+    "A candidate shares a key and topic. The reviewer determines whether it concerns the same issue.",
+    "Known cost includes supplied AI fees plus modeled labor on confirmed minutes. Possible cost includes pending minutes too. Missing amounts make both partial.",
+    "No visible follow-up cannot establish success. This report does not establish a billing error or a refund amount."
+  ]
+}

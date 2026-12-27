@@ -1,0 +1,49 @@
+# Recontact Ledger
+
+[English](README.md) · [浏览器交互版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#review) · [字段说明](https://recontact-ledger.friendlyden8.chatgpt.site/method) · [Agent 操作说明](AGENT-GUIDE.md)
+
+周一，客服 AI 将退款咨询标记为已解决。周五，顾客又打了电话。电话记录保存在另一套系统里。怎么知道 AI 处理之后还有多少人工工作？
+
+这个免费命令行工具在本机读取两份已去标识的 CSV，找出可能属于同一问题的后续联系，输出汇总 JSON。代码可直接检查，无需安装依赖、登录或设置 API 密钥。
+
+![两笔同一问题和一笔无关记录经复核后的合成示例](preview.png)
+
+## 运行和验收
+
+使用 Node.js 22.13 或更新版本。下载仓库 ZIP 并解压，或克隆仓库，在 PowerShell 或终端中进入项目目录，先阅读脚本，再运行以下命令。
+
+```sh
+node --version
+node --test check.test.mjs
+node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/followup.csv --as-of 2026-10-31T23:59:59Z --window 14 --hourly 48
+```
+
+合成数据有 17 条 AI 解决记录，1 条观察期未满，剩下 16 条中有 5 条出现后续联系。命令行将每一对都列为待核对，可和[预期 JSON](sample/summary.json) 比较。
+
+| 示例金额，美元 | 复核前 | 检查两套系统后 |
+| --- | ---: | ---: |
+| 观察期完整的 AI 费用 | 15.84 | 15.84 |
+| 确认属于同一问题的人工成本 | 0.00 | 24.00 |
+| 待核记录若全部相关，额外人工成本 | 48.80 | 20.00 |
+| AI 费用加已确认的人工成本 | 15.84 | 39.84 |
+
+[网页示例](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#review)带有[三条演示判断](sample/decisions.json)。两条相关共计 30 分钟，一条无关耗时 6 分钟，另外两条共 25 分钟待复核。[复核结果](sample/reviewed.json)可以用来对照。所有数字都是演示数据。
+
+## 输入和设置
+
+只处理你有权使用的数据。请先在内部删除姓名、联系方式、工单正文等信息，将两套系统的同一顾客映射成相同的随机代号，统一问题标签。两份文件均使用 UTF-8 编码，首行必须包含列名。
+
+- 第一个表的列为 `resolution_id,customer_key,topic,resolved_at,ai_fee_usd`，每行一个解决事件，费用填可归属的美元金额。
+- 第二个表的列为 `ticket_id,customer_key,topic,opened_at,human_minutes,channel`，每行一次后续人工受理，填实际工作分钟数。缺失金额和工时留空，单独标记未知。
+- `--as-of` 为两份表都覆盖到的截止时刻。时间使用带 Z 或明确时区偏移的 ISO 8601。晚于截止时间的输入会报错。
+- `--window` 选择 7、14 或 30 个完整的 24 小时。 `--hourly` 是美元时薪。金额与分钟须非负，最多两位小数。
+
+唯一编号区分大小写。完全重复的记录会合并，冲突则停止计算。后续工单只归给同一代号、同一标准化主题、窗口内时间最近且严格早于它的解决记录。最近时间并列时暂不归属。汇总分母只含观察期完整、能参与比较的解决记录。
+
+## 使用限制
+
+免费命令行每份文件最多 250 条数据、2 MiB 和 256 列，只输出汇总、警告和解释。退出码 0 表示计算完成，2 表示输入有问题。先确认数据覆盖是否充分。没找到后续联系依然可能存在漏数，找到联系也不能直接证明多收费。客服系统可能未导出纯 AI 工单、人工分钟数或可映射的顾客代号。
+
+需要调整列映射或逐对确认时，可用[免费浏览器版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github)。独立的[离线版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#offline)面向大批量处理、保存判断和导出报告，供应状态以官网为准。
+
+[使用许可](LICENSE.md) · [反馈与隐私](SECURITY.md)。公开报告问题请只提供合成示例，切勿提交真实客服记录。

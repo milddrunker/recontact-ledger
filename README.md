@@ -1,0 +1,49 @@
+# Recontact Ledger
+
+[中文版](README.zh-CN.md) · [Interactive review](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#review) · [Field guide](https://recontact-ledger.friendlyden8.chatgpt.site/method) · [Agent instructions](AGENT-GUIDE.md)
+
+A support bot closes a refund request on Monday. The customer calls on Friday. The call lives in a different system. How much human work happened after the AI marked the request resolved?
+
+Use this free, dependency-free Node.js command to find candidate repeat contacts across two de-identified CSV files. It runs locally, reads only the two paths you provide and prints aggregate JSON. Review the source before running it. No account, API key or package installation is needed.
+
+![Sample after two confirmed matches and one unrelated ticket](preview.png)
+
+## Run a reproducible check
+
+With Node.js 22.13 or later, download the repository ZIP or clone it, then change into the extracted folder. All commands work in PowerShell and POSIX shells.
+
+```sh
+node --version
+node --test check.test.mjs
+node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/followup.csv --as-of 2026-10-31T23:59:59Z --window 14 --hourly 48
+```
+
+The synthetic sample has 17 resolutions. One window remains open. Of the 16 eligible resolutions, 5 have later contacts. The CLI starts all pairs as pending. See [expected JSON](sample/summary.json).
+
+| USD in the example | Before review | After checking the two systems |
+| --- | ---: | ---: |
+| AI fees on eligible cases | 15.84 | 15.84 |
+| Labor on confirmed matches | 0.00 | 24.00 |
+| Additional labor if remaining candidates match | 48.80 | 20.00 |
+| Fees plus confirmed work | 15.84 | 39.84 |
+
+The [browser example](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#review) applies [three illustrative judgments](sample/decisions.json). Two cases with 30 minutes of work are related, one six-minute contact is unrelated, and two cases with 25 minutes remain to review. [Reviewed JSON](sample/reviewed.json) shows the difference. These are synthetic numbers.
+
+## Prepare exports
+
+Use only data you have permission to process. Remove names, contact details, free text and other identifiers before running. Keep one shared random customer key across both systems. Use the same short issue labels. Each CSV needs a UTF-8 header.
+
+- `resolution_id,customer_key,topic,resolved_at,ai_fee_usd` identifies an AI resolution and any known attributable USD fee.
+- `ticket_id,customer_key,topic,opened_at,human_minutes,channel` describes a later ticket with human involvement. Use actual labor minutes. Blank amounts remain unknown.
+- `--as-of` is the common data cutoff. All times need ISO 8601 with Z or an explicit offset. Rows after the cutoff are rejected.
+- `--window` takes 7, 14 or 30 complete 24-hour days. `--hourly` is a USD labor rate. Amounts are nonnegative decimals with at most two fractional digits.
+
+Use unique, case-sensitive IDs. Identical duplicates collapse, conflicts stop the run. Match each later ticket to the closest strictly earlier resolution with the same key and normalized topic in the window. Equal-time ties stay out. Only eligible resolutions with a complete observation window contribute to rates and costs.
+
+## Limits and scope
+
+Each file is limited to 250 data rows, 2 MiB and 256 columns. The preview returns the aggregate, warnings and method notes. Exit code 0 indicates a completed calculation, 2 indicates an error. Review warnings before interpreting results. No visible recontact cannot establish success. A recontact cannot establish an incorrect bill. Help desk exports can omit AI-only tickets, human labor time or consistent identity fields.
+
+Use the free [browser review](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github) to map columns, inspect IDs and confirm cases manually. A separate [offline edition](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#offline) is designed for larger batches, saved decisions and report exports. Check current availability on the site.
+
+[Use terms](LICENSE.md) · [Security and feedback](SECURITY.md). Please use synthetic examples when reporting bugs. No real ticket data in issues.
