@@ -8,6 +8,12 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 ![Sample after two confirmed matches and one unrelated ticket](preview.png)
 
+## Use it as an agent skill
+
+[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.2.0/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
+
+For the synthetic example, ask your assistant to use `$recontact-ledger` with its included CSV files, a 14-day window ending 2026-10-31T23:59:59Z, and a labor rate of $48/hour. Request aggregate output only. For real files, first check that your assistant is approved to access them. Running a local command does not prevent your assistant from relaying results to a hosted model.
+
 ## Run a reproducible check
 
 [Download the ZIP](https://codeload.github.com/milddrunker/recontact-ledger/zip/refs/heads/main) · [Walk through a review locally](REVIEW.md) · [Preview terminal output in a POSIX shell](cli.png)

@@ -8,6 +8,12 @@
 
 ![两笔同一问题和一笔无关记录经复核后的合成示例](preview.png)
 
+## 作为 Agent 技能使用
+
+[下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.2.0/recontact-ledger-skill.zip)，或查看仓库的 [skills/recontact-ledger](skills/recontact-ledger)。先查看说明和脚本。若使用的客户端支持 Agent Skills 格式，将解压后的单个 `recontact-ledger` 文件夹放入该客户端的技能目录，保留内部结构。技能脚本和本仓库预览脚本一致，无安装钩子或常驻服务。也可以只执行下方的本机命令。
+
+试用时，可让助手调用 `$recontact-ledger`，用自带两份 CSV，截至 2026-10-31T23:59:59Z 看 14 天，时薪 48 美元，只返回汇总。换为业务数据时先检查助手是否获准处理这些记录。命令只在本机运算，助手仍可能将输出发送给云端模型。
+
 ## 运行和验收
 
 [直接下载 ZIP](https://codeload.github.com/milddrunker/recontact-ledger/zip/refs/heads/main) · [在本机逐对复核](REVIEW.md) · [POSIX 终端输出预览](cli.png)
