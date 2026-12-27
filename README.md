@@ -10,6 +10,8 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 ## Run a reproducible check
 
+[Inspect the CLI output before review](cli.png)
+
 With Node.js 22.13 or later, download the repository ZIP or clone it, then change into the extracted folder. All commands work in PowerShell and POSIX shells.
 
 ```sh
