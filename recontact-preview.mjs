@@ -468,19 +468,22 @@ function audit(options = {}) {
 
 // lib/report.mjs
 function summaryReport(r) {
+  const s = r.summary;
   return {
     format: "recontact-ledger/1",
     asOf: r.asOf,
     windowDays: r.windowDays,
     hourlyRateUSD: r.hourlyRate,
-    summary: r.summary,
+    summary: s,
     warnings: r.warnings,
+    reviewScope: { eligibleResolutions: s.complete, allAssignedTickets: s.matchedTickets, eligibleAssignedTickets: s.confirmedTickets + s.pendingTickets + s.unrelatedTickets, needsReviewTickets: s.pendingTickets, excludedAssignedTickets: s.matchedTickets - s.confirmedTickets - s.pendingTickets - s.unrelatedTickets, costInputsPartial: !!(s.unknownFees || s.unknownMinutes), note: "matchedTickets includes open windows. Use pendingTickets for the active review queue and possibleRate for the share of eligible resolutions with a confirmed or pending match." },
     interpretation: ["Only eligible resolutions with complete observation windows contribute to costs and rates.", "A candidate shares a key and topic. The reviewer determines whether it concerns the same issue.", "Known cost includes supplied AI fees plus modeled labor on confirmed minutes. Possible cost includes pending minutes too. Missing amounts make both partial.", "No visible follow-up cannot establish success. This report does not establish a billing error or a refund amount."]
   };
 }
 
 // offline/preview.mjs
-var usage = "node recontact-preview.mjs --resolved resolved.csv --followup followup.csv --as-of 2026-10-31T23:59:59Z --window 14 --hourly 48";
+var usage = "node recontact-preview.mjs --resolved resolved.csv --followup followup.csv --as-of 2026-10-31T23:59:59Z --window 14 --hourly 48 [--pairs]";
+var phase = "options";
 function read(p) {
   const st = statSync(p);
   if (!st.isFile() || st.size > 2 * 1024 * 1024) throw Error("file");
@@ -488,14 +491,22 @@ function read(p) {
 }
 try {
   const options = Object.fromEntries(["resolved", "followup", "as-of", "window", "hourly"].map((k) => [k, { type: "string" }]));
-  const { values: v } = parseArgs({ options: { ...options, help: { type: "boolean" } } });
+  const { values: v } = parseArgs({ options: { ...options, help: { type: "boolean" }, pairs: { type: "boolean" } } });
   if (v.help) {
-    process.stdout.write(usage + "\n");
+    process.stdout.write(usage + "\n--pairs includes de-identified ticket and resolution IDs in stdout. Use only in an approved local environment.\n");
     process.exit(0);
   }
+  if (["resolved", "followup", "as-of", "window", "hourly"].some((k) => !v[k])) throw Error("missing option");
+  phase = "files";
   const r = audit({ resolvedCsv: read(v.resolved), followupCsv: read(v.followup), asOf: v["as-of"], hourlyRate: v.hourly, windowDays: v.window, maxRows: 250 });
-  process.stdout.write(JSON.stringify(summaryReport(r), null, 2) + "\n");
+  const report = summaryReport(r);
+  if (v.pairs) {
+    const allowed = new Set(r.rows.filter((z) => z.eligible && z.complete).map((z) => z.resolutionId));
+    report.reviewPairs = r.matches.filter((z) => z.complete && allowed.has(z.resolutionId) && z.decision === "pending").map(({ resolutionId, ticketId, elapsedHours, humanMinutes }) => ({ resolutionId, ticketId, elapsedHours, humanMinutes }));
+  }
+  process.stdout.write(JSON.stringify(report, null, 2) + "\n");
 } catch (e) {
-  process.stderr.write(JSON.stringify(e.source ? { error: e.message, source: e.source, row: e.row, field: e.field, code: e.code } : { error: "Check file paths, UTF-8 and the 2 MiB limit per file.", usage }) + "\n");
+  const msg = phase === "options" ? "Check the required flags and spell --followup without a second hyphen." : "Check file paths, UTF-8 and the 2 MiB limit per file.";
+  process.stderr.write(JSON.stringify(e.source ? { error: e.message, source: e.source, row: e.row, field: e.field, code: e.code } : { error: msg, usage }) + "\n");
   process.exitCode = 2;
 }

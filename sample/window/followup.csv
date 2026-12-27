@@ -1,0 +1,5 @@
+ticket_id,customer_key,topic,opened_at,human_minutes,channel
+SYNTH-T1,SYNTH-A,Return,2026-10-15T00:00:00Z,10,chat
+SYNTH-T2,SYNTH-C,Return,2026-10-14T00:00:00.001Z,17,chat
+SYNTH-T3,SYNTH-A,Return,2026-10-08T00:00:00Z,11,chat
+SYNTH-T4,SYNTH-B,Return,2026-10-09T00:00:00Z,100,chat

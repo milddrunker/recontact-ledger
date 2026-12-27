@@ -10,7 +10,11 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 ## Run a reproducible check
 
-[Inspect the CLI output before review](cli.png)
+[Download the ZIP](https://codeload.github.com/milddrunker/recontact-ledger/zip/refs/heads/main) · [Walk through a review locally](REVIEW.md) · [Preview terminal output in a POSIX shell](cli.png)
+
+The default output contains no case IDs. Add `--pairs` **only in an approved local environment** to include an eligible review queue with resolution and ticket references. Keep this output private. Run `node --test` for all checks.
+
+Use `reviewScope.needsReviewTickets` or `summary.pendingTickets` for the number of tickets to review. `matchedTickets` includes assignments to open observation windows. For the share of eligible resolutions with a candidate in this unreviewed CLI run, read `possibleRate` or divide `pendingResolutions` by `complete` when the denominator is positive. The [one-millisecond boundary fixture](sample/window/) shows why those counts differ.
 
 With Node.js 22.13 or later, download the repository ZIP or clone it, then change into the extracted folder. All commands work in PowerShell and POSIX shells.
 

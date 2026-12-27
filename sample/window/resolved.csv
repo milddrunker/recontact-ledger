@@ -1,0 +1,4 @@
+resolution_id,customer_key,topic,resolved_at,ai_fee_usd
+SYNTH-R1,SYNTH-A,Return,2026-10-08T08:00:00+08:00,1.01
+SYNTH-R2,SYNTH-B,Return,2026-10-08T00:00:00.001Z,100
+SYNTH-R3,SYNTH-C,Return,2026-10-07T00:00:00Z,2.02

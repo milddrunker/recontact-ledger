@@ -45,6 +45,15 @@
       "message": "Tickets without a matching prior resolution in the window were left out."
     }
   ],
+  "reviewScope": {
+    "eligibleResolutions": 16,
+    "allAssignedTickets": 5,
+    "eligibleAssignedTickets": 5,
+    "needsReviewTickets": 5,
+    "excludedAssignedTickets": 0,
+    "costInputsPartial": false,
+    "note": "matchedTickets includes open windows. Use pendingTickets for the active review queue and possibleRate for the share of eligible resolutions with a confirmed or pending match."
+  },
   "interpretation": [
     "Only eligible resolutions with complete observation windows contribute to costs and rates.",
     "A candidate shares a key and topic. The reviewer determines whether it concerns the same issue.",

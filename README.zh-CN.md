@@ -10,7 +10,11 @@
 
 ## 运行和验收
 
-[查看人工复核前的命令行输出](cli.png)
+[直接下载 ZIP](https://codeload.github.com/milddrunker/recontact-ledger/zip/refs/heads/main) · [在本机逐对复核](REVIEW.md) · [POSIX 终端输出预览](cli.png)
+
+默认输出不带工单编号。仅在有权限的本地环境追加 `--pairs`，可查看完整观察期内需要复核的两个编号、间隔小时和工时，请勿把输出传到共享服务。使用 `node --test` 运行全部测试。
+
+待核工单数请看 `reviewScope.needsReviewTickets` 或 `summary.pendingTickets`。全部匹配数 `matchedTickets` 还含观察期未满的记录。未复核时，有候选复联的原始解决记录占比请看 `possibleRate`，也可以在 `complete` 大于零时用 `pendingResolutions` 除以 `complete`。参见[差一毫秒的窗口例子](sample/window/)。
 
 使用 Node.js 22.13 或更新版本。下载仓库 ZIP 并解压，或克隆仓库，在 PowerShell 或终端中进入项目目录，先阅读脚本，再运行以下命令。
 
