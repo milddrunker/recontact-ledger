@@ -10,6 +10,8 @@
 
 ![两笔同一问题和一笔无关记录经复核后的合成示例](preview.png)
 
+**[这封邮件算不算 48 小时内的重复联系？](field-test/clock/README.zh-CN.md)** 相同的两份表可能算出不同结果。用八条合成记录，看看验收解决率还缺哪份记录。
+
 ## 作为 Agent 技能使用
 
 [下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip)，或查看仓库的 [skills/recontact-ledger](skills/recontact-ledger)。先查看说明和脚本。若使用的客户端支持 Agent Skills 格式，将解压后的单个 `recontact-ledger` 文件夹放入该客户端的技能目录，保留内部结构。技能脚本和本仓库预览脚本一致，无安装钩子或常驻服务。也可以只执行下方的本机命令。

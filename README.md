@@ -10,6 +10,8 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 ![Sample after two confirmed matches and one unrelated ticket](preview.png)
 
+**[Does this ticket count within 48 hours?](field-test/clock/README.md)** See why two teams with identical exports can disagree, and which extra record you need before checking a resolution target.
+
 ## Use it as an agent skill
 
 [Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
