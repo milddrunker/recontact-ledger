@@ -62,6 +62,6 @@ node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/foll
 
 免费命令行每份文件最多 250 条数据、2 MiB 和 256 列，只输出汇总、警告和解释。退出码 0 表示计算完成，2 表示输入有问题。先确认数据覆盖是否充分。没找到后续联系依然可能存在漏数，找到联系也不能直接证明多收费。客服系统可能未导出纯 AI 工单、人工分钟数或可映射的顾客代号。
 
-需要调整列映射或逐对确认时，可用[免费浏览器版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github)。独立的[离线版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#offline)面向大批量处理、保存判断和导出报告，供应状态以官网为准。
+需要调整列映射或逐对确认时，可用[免费浏览器版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github)。[离线版](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline)一次性 49 美元，供一个人或一家机构内部使用。每份 CSV 最多 10 万行、32 MiB，可保存复核结果并导出完整报告。结账时请填写 ChatGPT 登录邮箱，使用同一邮箱[领取 ZIP](https://recontact-ledger.friendlyden8.chatgpt.site/delivery)。下载后的应用和命令行工具均可离线使用。详见[许可条款](https://recontact-ledger.friendlyden8.chatgpt.site/terms)和[退款说明](https://recontact-ledger.friendlyden8.chatgpt.site/refund)。
 
 [使用许可](LICENSE.md) · [反馈与隐私](SECURITY.md)。公开报告问题请只提供合成示例，切勿提交真实客服记录。
