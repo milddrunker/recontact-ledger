@@ -1,0 +1,5 @@
+ticket_id,customer_key,topic,opened_at,human_minutes,channel
+N1,K1,delivery,2026-09-07T08:05:00Z,9,phone
+N2,K1,delivery,2026-09-08T08:05:00Z,6,email
+N3,K2,return,2026-09-11T10:05:00Z,,chat
+N4,K3,payment,2026-09-11T12:05:00.001Z,12,email

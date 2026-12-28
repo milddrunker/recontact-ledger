@@ -1,0 +1,68 @@
+{
+  "format": "recontact-ledger/1",
+  "asOf": "2026-09-12T00:00:00.000Z",
+  "windowDays": 3,
+  "hourlyRateUSD": 48,
+  "summary": {
+    "resolutions": 3,
+    "followups": 4,
+    "duplicateResolutions": 0,
+    "duplicateFollowups": 0,
+    "matchedTickets": 1,
+    "unmatchedTickets": 3,
+    "ambiguousTickets": 0,
+    "complete": 3,
+    "immature": 0,
+    "unassessable": 0,
+    "confirmedTickets": 0,
+    "pendingTickets": 1,
+    "unrelatedTickets": 0,
+    "confirmedResolutions": 0,
+    "pendingResolutions": 1,
+    "unrelatedResolutions": 0,
+    "noCandidateResolutions": 2,
+    "unknownFees": 3,
+    "unknownMinutes": 0,
+    "confirmedRate": 0,
+    "possibleRate": 0.3333333333333333,
+    "aiFees": 0,
+    "confirmedMinutes": 0,
+    "pendingMinutes": 9,
+    "confirmedLabor": 0,
+    "possibleLabor": 7.2,
+    "knownCost": 0,
+    "possibleCost": 7.2
+  },
+  "warnings": [
+    {
+      "code": "MISSING_FEES",
+      "count": 3,
+      "message": "Some fees are unknown. Totals use supplied fees only."
+    },
+    {
+      "code": "MISSING_MINUTES",
+      "count": 1,
+      "message": "Some handling times are unknown. Labor uses supplied minutes only."
+    },
+    {
+      "code": "UNMATCHED_TICKETS",
+      "count": 3,
+      "message": "Tickets without a matching prior resolution in the window were left out."
+    }
+  ],
+  "reviewScope": {
+    "eligibleResolutions": 3,
+    "allAssignedTickets": 1,
+    "eligibleAssignedTickets": 1,
+    "needsReviewTickets": 1,
+    "excludedAssignedTickets": 0,
+    "costInputsPartial": true,
+    "note": "matchedTickets includes open windows. Use pendingTickets for the active review queue and possibleRate for the share of eligible resolutions with a confirmed or pending match."
+  },
+  "interpretation": [
+    "Only eligible resolutions with complete observation windows contribute to costs and rates.",
+    "A candidate shares a key and topic. The reviewer determines whether it concerns the same issue.",
+    "Known cost includes supplied AI fees plus modeled labor on confirmed minutes. Possible cost includes pending minutes too. Missing amounts make both partial.",
+    "No visible follow-up cannot establish success. This report does not establish a billing error or a refund amount."
+  ]
+}

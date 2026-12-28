@@ -1,0 +1,7 @@
+usage_key,ticket_key,used_at,last_ai_email_at,update_key,updated_at,updater_role,comment_present,comment_public,review_label,human_minutes
+R1,T1,2026-09-04T08:05:00Z,2026-09-01T08:00:00Z,U1,2026-09-04T09:00:00Z,End-user,true,true,late_customer_reply,
+R1,T1,2026-09-04T08:05:00Z,2026-09-01T08:00:00Z,U2,2026-09-04T09:10:00Z,Agent,true,false,internal_note,
+R1,T1,2026-09-04T08:05:00Z,2026-09-01T08:00:00Z,U3,2026-09-07T09:05:00Z,Agent,true,true,human_same_issue,
+R2,T2,2026-09-04T10:05:00Z,2026-09-01T10:00:00Z,U4,2026-09-04T11:05:00Z,,false,,automatic_change,
+R2,T2,2026-09-04T10:05:00Z,2026-09-01T10:00:00Z,U5,2026-09-07T11:05:00Z,Agent,true,true,human_different_issue,
+R3,T3,2026-09-04T12:05:00Z,2026-09-01T12:00:00Z,,,,,,history_unavailable,

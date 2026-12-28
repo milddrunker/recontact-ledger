@@ -12,6 +12,8 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 **[Does this ticket count within 48 hours?](field-test/clock/README.md)** See why two teams with identical exports can disagree, and which extra record you need before checking a resolution target.
 
+**[What does a 72-hour check miss after an AI resolution?](examples/zendesk/README.md)** Try the Zendesk example with three synthetic resolutions. The next four days add two tickets to review. The worksheet shows why replies on the original ticket belong in a separate check.
+
 ## Use it as an agent skill
 
 [Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.

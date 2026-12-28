@@ -1,0 +1,4 @@
+resolution_id,customer_key,topic,resolved_at,ai_fee_usd
+R1,K1,delivery,2026-09-04T08:05:00Z,
+R2,K2,return,2026-09-04T10:05:00Z,
+R3,K3,payment,2026-09-04T12:05:00Z,
