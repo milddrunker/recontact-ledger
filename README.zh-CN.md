@@ -6,6 +6,8 @@
 
 这个免费命令行工具在本机读取两份已去标识的 CSV，找出可能属于同一问题的后续联系，输出汇总 JSON。代码可直接检查，无需安装依赖、登录或设置 API 密钥。
 
+**每份 CSV 不超过 250 条数据时，可先免费核对。** 如果批量更大，或需要保存判断、下次继续复核，[49 美元买断的离线版](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline)每份 CSV 最多支持 10 万条数据。建议先用下方样例验证方法。
+
 **[复跑 24、48、72 小时的同顾客双订单样例](field-test/README.md)**。合成数据里，同一位顾客有两笔订单。按顾客代号看，24 小时内有 15 分钟人工工作。换用两边共用的顾客和订单组合代号，就能排除另一笔订单。检查示例和脚本后运行 `node field-test/verify.mjs ./recontact-preview.mjs`。
 
 ![两笔同一问题和一笔无关记录经复核后的合成示例](preview.png)
@@ -15,6 +17,8 @@
 **[客服 AI 标记解决后，只看 72 小时会漏掉什么？](examples/zendesk/README.zh-CN.md)** 在这组 Zendesk 合成案例中，观察期延长到七天后，三条解决记录多出两张待核工单。另附原工单回信的核对方法，避免重复统计。
 
 ## 作为 Agent 技能使用
+
+[Agent Skill Exchange 操作示例](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md)展示了同一顾客有两笔订单时的核对方法。要按订单区分，请在两份工作副本的 `customer_key` 列填入一致的顾客与订单组合代号。单独增加订单列不会改变匹配结果。
 
 [下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip)，或查看仓库的 [skills/recontact-ledger](skills/recontact-ledger)。先查看说明和脚本。若使用的客户端支持 Agent Skills 格式，将解压后的单个 `recontact-ledger` 文件夹放入该客户端的技能目录，保留内部结构。技能脚本和本仓库预览脚本一致，无安装钩子或常驻服务。也可以只执行下方的本机命令。
 
@@ -37,6 +41,8 @@ node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/foll
 ```
 
 合成数据有 17 条 AI 解决记录，1 条观察期未满，剩下 16 条中有 5 条出现后续联系。命令行将每一对都列为待核对，可和[预期 JSON](sample/summary.json) 比较。
+
+我们向 [They Work, We Play 的教程](https://theyworkweplay.com/guides/start-with-free-ai-tokens/#recontact-ledger-cli)提供了这个 14 天样例。编辑使用[版本 aced1a5](https://github.com/milddrunker/recontact-ledger/tree/aced1a502b0f0019dd5671e23c8a72bdcc423944)复跑，当前预览版的计数也与教程一致。
 
 | 示例金额，美元 | 复核前 | 检查两套系统后 |
 | --- | ---: | ---: |

@@ -6,6 +6,8 @@ A support bot closes a refund request on Monday. The customer calls on Friday. T
 
 Use this free, dependency-free Node.js command to find candidate repeat contacts across two de-identified CSV files. It runs locally, reads only the two paths you provide and prints aggregate JSON. Review the source before running it. No account, API key or package installation is needed.
 
+**Start free with up to 250 rows per CSV.** If you review larger batches or need to save decisions between sessions, the [US $49 one-time offline edition](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline) handles up to 100,000 rows per CSV. Try the sample below before buying.
+
 **[Try a 24/48/72-hour follow-up check](field-test/README.md)** · One customer has two orders. At 24 hours, matching by customer flags 15 minutes of work. Matching by the shared order key rules it out. Use `node field-test/verify.mjs ./recontact-preview.mjs` after inspecting both files. All examples are synthetic.
 
 ![Sample after two confirmed matches and one unrelated ticket](preview.png)
@@ -15,6 +17,8 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 **[What does a 72-hour check miss after an AI resolution?](examples/zendesk/README.md)** Try the Zendesk example with three synthetic resolutions. The next four days add two tickets to review. The worksheet shows why replies on the original ticket belong in a separate check.
 
 ## Use it as an agent skill
+
+For a customer with two orders, follow the [Agent Skill Exchange walkthrough](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md). To compare by order, put the same pseudonymous customer-and-order key in `customer_key` in both working copies. Adding a separate order column leaves the match unchanged.
 
 [Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
 
@@ -37,6 +41,8 @@ node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/foll
 ```
 
 The synthetic sample has 17 resolutions. One window remains open. Of the 16 eligible resolutions, 5 have later contacts. The CLI starts all pairs as pending. See [expected JSON](sample/summary.json).
+
+[They Work, We Play reproduced this 14-day example](https://theyworkweplay.com/guides/start-with-free-ai-tokens/#recontact-ledger-cli) using [commit aced1a5](https://github.com/milddrunker/recontact-ledger/tree/aced1a502b0f0019dd5671e23c8a72bdcc423944). We contributed the example to their guide. The current preview produces the same counts.
 
 | USD in the example | Before review | After checking the two systems |
 | --- | ---: | ---: |
