@@ -1,7 +1,59 @@
 #!/usr/bin/env node
 
+// offline/preview-input.mjs
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, realpathSync } from "node:fs";
+import { isAbsolute, parse, relative, resolve, sep } from "node:path";
+var limit = 2 * 1024 * 1024;
+var maxOffline = 32 * 1024 * 1024;
+var sameFile = (a, b) => a.dev === b.dev && a.ino === b.ino;
+var fail = () => {
+  throw Error("Unapproved export");
+};
+function sizeError(source, size) {
+  return Object.assign(new Error("The free preview accepts up to 2 MiB per CSV."), { source, code: "FILE_LIMIT", overBoth: size > maxOffline });
+}
+function localExport(p) {
+  const base = process.cwd();
+  if (base === parse(base).root || !/\.csv$/i.test(p)) fail();
+  const dest = resolve(base, p), rel = relative(base, dest);
+  if (!rel || isAbsolute(rel) || rel === ".." || rel.startsWith(".." + sep) || rel.includes(":")) fail();
+  const root = realpathSync.native(base);
+  if (root === parse(root).root) fail();
+  let target = root;
+  for (const part of rel.split(sep)) {
+    target = resolve(target, part);
+    if (lstatSync(target).isSymbolicLink()) fail();
+  }
+  if (relative(target, realpathSync.native(target)) !== "") fail();
+  return target;
+}
+function readPreview(p, source, skill = false) {
+  const target = skill ? localExport(p) : p;
+  const before = lstatSync(target, { bigint: true });
+  if (!before.isFile() || skill && before.nlink !== 1n) fail();
+  const fd = openSync(target, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+  try {
+    const st = fstatSync(fd, { bigint: true });
+    if (!st.isFile() || !sameFile(before, st)) fail();
+    if (skill && (st.nlink !== 1n || !sameFile(st, lstatSync(localExport(p), { bigint: true })))) fail();
+    if (st.size > limit) throw sizeError(source, st.size);
+    const n = Number(st.size), bytes = Buffer.alloc(n + 1);
+    let offset = 0;
+    while (offset < bytes.length) {
+      const count = readSync(fd, bytes, offset, bytes.length - offset, offset);
+      if (!count) break;
+      offset += count;
+    }
+    if (offset > limit) throw sizeError(source, offset);
+    const after = fstatSync(fd, { bigint: true });
+    if (offset !== n || st.size !== after.size || st.mtimeNs !== after.mtimeNs || st.ctimeNs !== after.ctimeNs) fail();
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, n));
+  } finally {
+    closeSync(fd);
+  }
+}
+
 // offline/preview.mjs
-import { readFileSync, statSync } from "node:fs";
 import { parseArgs } from "node:util";
 
 // lib/engine.mjs
@@ -484,16 +536,8 @@ function summaryReport(r) {
 // offline/preview.mjs
 var usage = "node recontact-preview.mjs --resolved resolved.csv --followup followup.csv --as-of 2026-10-31T23:59:59Z --window 14 --hourly 48 [--pairs]";
 var phase = "options";
-var previewLimit = 2 * 1024 * 1024;
-var offlineLimit = 32 * 1024 * 1024;
 var freeHelp = "Keep all rows for the same small set of customer keys in BOTH files. Keep the original cutoff. Taking the first 250 rows of each file separately can change the match. Report only the sample.";
 var offlineHelp = "For complete batches within 100,000 data rows, 32 MiB, 256 columns and 2 million fields per CSV, the offline edition is US $49 once for one buyer's internal use. Use the same email at checkout and ChatGPT sign-in. Check all limits before purchase.";
-function read(p, source) {
-  const st = statSync(p);
-  if (!st.isFile()) throw Error("file");
-  if (st.size > previewLimit) throw Object.assign(new Error("The free preview accepts up to 2 MiB per CSV."), { source, code: "FILE_LIMIT", overBoth: st.size > offlineLimit });
-  return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(p));
-}
 try {
   const options = Object.fromEntries(["resolved", "followup", "as-of", "window", "hourly"].map((k) => [k, { type: "string" }]));
   const { values: v } = parseArgs({ options: { ...options, help: { type: "boolean" }, pairs: { type: "boolean" } } });
@@ -503,7 +547,7 @@ try {
   }
   if (["resolved", "followup", "as-of", "window", "hourly"].some((k) => !v[k])) throw Error("missing option");
   phase = "files";
-  const r = audit({ resolvedCsv: read(v.resolved, "resolved"), followupCsv: read(v.followup, "followup"), asOf: v["as-of"], hourlyRate: v.hourly, windowDays: v.window, maxRows: 250 });
+  const r = audit({ resolvedCsv: readPreview(v.resolved, "resolved"), followupCsv: readPreview(v.followup, "followup"), asOf: v["as-of"], hourlyRate: v.hourly, windowDays: v.window, maxRows: 250 });
   const report = summaryReport(r);
   if (v.pairs) {
     const allowed = new Set(r.rows.filter((z) => z.eligible && z.complete).map((z) => z.resolutionId));

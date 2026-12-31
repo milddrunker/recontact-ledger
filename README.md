@@ -20,7 +20,11 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 For a customer with two orders, follow the [Agent Skill Exchange walkthrough](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md). To compare by order, put the same pseudonymous customer-and-order key in `customer_key` in both working copies. Adding a separate order column leaves the match unchanged.
 
-[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.1/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
+[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.4.0/recontact-ledger-skill.zip) or inspect [skills/recontact-ledger](skills/recontact-ledger). Extract the single `recontact-ledger` folder into the client's local skills directory, keeping its subfolders. No install hook or service runs. [Verify the agent script](agent-sha256.txt) from the repository root.
+
+The Skill and the local review CLI use the same calculations. The Skill returns aggregates only, rejects `--pairs` and keeps sales links out of its output. Run the bundled example from the Skill folder. For real data, have the operator select a private export directory as the working directory and pass the absolute path to the Skill script. Use ordinary UTF-8 `.csv` files inside that directory. Avoid linked files, shared folders and concurrent changes. The working directory cannot be a filesystem root. This file check does not sandbox the agent.
+
+[Try the four-ticket example](https://recontact-ledger.friendlyden8.chatgpt.site/seven-day-recontact?src=github) to see how a human decision changes the cost.
 
 For the synthetic example, ask your assistant to use `$recontact-ledger` with its included CSV files, a 14-day window ending 2026-10-31T23:59:59Z, and a labor rate of $48/hour. Request aggregate output only. For real files, first check that your assistant is approved to access them. Running a local command does not prevent your assistant from relaying results to a hosted model.
 
@@ -28,7 +32,7 @@ For the synthetic example, ask your assistant to use `$recontact-ledger` with it
 
 [Download the ZIP](https://codeload.github.com/milddrunker/recontact-ledger/zip/refs/heads/main) · [Walk through a review locally](REVIEW.md) · [Preview terminal output in a POSIX shell](cli.png)
 
-The default output contains no case IDs. Add `--pairs` **only in an approved local environment** to include an eligible review queue with resolution and ticket references. Keep this output private. Run `node --test` for all checks.
+The separate top-level CLI is for local reviewers. Its default output contains no case IDs. Add `--pairs` **only in an approved local environment** to include an eligible review queue with resolution and ticket references. Keep this output private. Run `node --test` for all checks.
 
 Use `reviewScope.needsReviewTickets` or `summary.pendingTickets` for the number of tickets to review. `matchedTickets` includes assignments to open observation windows. For the share of eligible resolutions with a candidate in this unreviewed CLI run, read `possibleRate` or divide `pendingResolutions` by `complete` when the denominator is positive. The [one-millisecond boundary fixture](sample/window/) shows why those counts differ.
 
