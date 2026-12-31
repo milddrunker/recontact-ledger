@@ -20,7 +20,7 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 For a customer with two orders, follow the [Agent Skill Exchange walkthrough](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md). To compare by order, put the same pseudonymous customer-and-order key in `customer_key` in both working copies. Adding a separate order column leaves the match unchanged.
 
-[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
+[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.1/recontact-ledger-skill.zip) or open [skills/recontact-ledger](skills/recontact-ledger). Read the instructions and script before use. If your client supports the Agent Skills format, extract the single `recontact-ledger` folder into its local skills directory, preserving the subfolders. The script is identical to the preview in this repository. There is no install hook or service. You can also run it locally without installing a skill.
 
 For the synthetic example, ask your assistant to use `$recontact-ledger` with its included CSV files, a 14-day window ending 2026-10-31T23:59:59Z, and a labor rate of $48/hour. Request aggregate output only. For real files, first check that your assistant is approved to access them. Running a local command does not prevent your assistant from relaying results to a hosted model.
 
@@ -63,6 +63,12 @@ Use only data you have permission to process. Remove names, contact details, fre
 - `--window` takes 1, 2, 3, 7, 14 or 30 complete 24-hour days. `--hourly` is a USD labor rate. Amounts are nonnegative decimals with at most two fractional digits.
 
 Use unique, case-sensitive IDs. Identical duplicates collapse, conflicts stop the run. Match each later ticket to the closest strictly earlier resolution with the same key and normalized topic in the window. Equal-time ties stay out. Only eligible resolutions with a complete observation window contribute to rates and costs.
+
+## If a CSV exceeds the preview limit
+
+Keep **all rows for the same small set of customer keys in both exports**, with the original data cutoff. Suppose the same person had two closures 24 hours apart and a call one hour later. Dropping the second closure can make that call appear to follow the first one by 25 hours. Never take the first 250 rows of each file independently. Report the sampled scope and avoid extrapolating to all customers.
+
+A capacity error on stderr includes a free sampling option. For larger batches, check the [offline limits and purchase terms](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline). A purchase cannot repair missing keys, invalid dates or incomplete exports. The CLI never sends data or opens a browser.
 
 ## Limits and scope
 

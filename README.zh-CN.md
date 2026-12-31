@@ -20,7 +20,7 @@
 
 [Agent Skill Exchange 操作示例](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md)展示了同一顾客有两笔订单时的核对方法。要按订单区分，请在两份工作副本的 `customer_key` 列填入一致的顾客与订单组合代号。单独增加订单列不会改变匹配结果。
 
-[下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.0/recontact-ledger-skill.zip)，或查看仓库的 [skills/recontact-ledger](skills/recontact-ledger)。先查看说明和脚本。若使用的客户端支持 Agent Skills 格式，将解压后的单个 `recontact-ledger` 文件夹放入该客户端的技能目录，保留内部结构。技能脚本和本仓库预览脚本一致，无安装钩子或常驻服务。也可以只执行下方的本机命令。
+[下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.3.1/recontact-ledger-skill.zip)，或查看仓库的 [skills/recontact-ledger](skills/recontact-ledger)。先查看说明和脚本。若使用的客户端支持 Agent Skills 格式，将解压后的单个 `recontact-ledger` 文件夹放入该客户端的技能目录，保留内部结构。技能脚本和本仓库预览脚本一致，无安装钩子或常驻服务。也可以只执行下方的本机命令。
 
 试用时，可让助手调用 `$recontact-ledger`，用自带两份 CSV，截至 2026-10-31T23:59:59Z 看 14 天，时薪 48 美元，只返回汇总。换为业务数据时先检查助手是否获准处理这些记录。命令只在本机运算，助手仍可能将输出发送给云端模型。
 
@@ -63,6 +63,12 @@ node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/foll
 - `--window` 选择 1、2、3、7、14 或 30 个完整的 24 小时。 `--hourly` 是美元时薪。金额与分钟须非负，最多两位小数。
 
 唯一编号区分大小写。完全重复的记录会合并，冲突则停止计算。后续工单只归给同一代号、同一标准化主题、窗口内时间最近且严格早于它的解决记录。最近时间并列时暂不归属。汇总分母只含观察期完整、能参与比较的解决记录。
+
+## CSV 超出免费上限时
+
+先挑少量顾客代号，**两份导出都保留这些代号的全部记录**，沿用原数据截止时间。假设同一位顾客的同一个问题先后两次结案，相隔 24 小时，第二次结案 1 小时后又来电。漏掉第二次结案，来电就可能被算成第一次结案后 25 小时。切勿各取前 250 行直接比对。汇报时注明抽样范围，不要把结果外推到全部顾客。
+
+容量超限时，标准错误输出会给出免费抽样办法。如需处理整批文件，请先核对[离线版限制和购买条件](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline)。缺少共同代号、日期无效或导出不完整时，付费无法修复数据。命令不会联网或自动打开浏览器。
 
 ## 使用限制
 

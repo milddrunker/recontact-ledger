@@ -484,9 +484,14 @@ function summaryReport(r) {
 // offline/preview.mjs
 var usage = "node recontact-preview.mjs --resolved resolved.csv --followup followup.csv --as-of 2026-10-31T23:59:59Z --window 14 --hourly 48 [--pairs]";
 var phase = "options";
-function read(p) {
+var previewLimit = 2 * 1024 * 1024;
+var offlineLimit = 32 * 1024 * 1024;
+var freeHelp = "Keep all rows for the same small set of customer keys in BOTH files. Keep the original cutoff. Taking the first 250 rows of each file separately can change the match. Report only the sample.";
+var offlineHelp = "For complete batches within 100,000 data rows, 32 MiB, 256 columns and 2 million fields per CSV, the offline edition is US $49 once for one buyer's internal use. Use the same email at checkout and ChatGPT sign-in. Check all limits before purchase.";
+function read(p, source) {
   const st = statSync(p);
-  if (!st.isFile() || st.size > 2 * 1024 * 1024) throw Error("file");
+  if (!st.isFile()) throw Error("file");
+  if (st.size > previewLimit) throw Object.assign(new Error("The free preview accepts up to 2 MiB per CSV."), { source, code: "FILE_LIMIT", overBoth: st.size > offlineLimit });
   return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(p));
 }
 try {
@@ -498,7 +503,7 @@ try {
   }
   if (["resolved", "followup", "as-of", "window", "hourly"].some((k) => !v[k])) throw Error("missing option");
   phase = "files";
-  const r = audit({ resolvedCsv: read(v.resolved), followupCsv: read(v.followup), asOf: v["as-of"], hourlyRate: v.hourly, windowDays: v.window, maxRows: 250 });
+  const r = audit({ resolvedCsv: read(v.resolved, "resolved"), followupCsv: read(v.followup, "followup"), asOf: v["as-of"], hourlyRate: v.hourly, windowDays: v.window, maxRows: 250 });
   const report = summaryReport(r);
   if (v.pairs) {
     const allowed = new Set(r.rows.filter((z) => z.eligible && z.complete).map((z) => z.resolutionId));
@@ -507,6 +512,16 @@ try {
   process.stdout.write(JSON.stringify(report, null, 2) + "\n");
 } catch (e) {
   const msg = phase === "options" ? "Check the required flags and spell --followup without a second hyphen." : "Check file paths, UTF-8 and the 2 MiB limit per file.";
-  process.stderr.write(JSON.stringify(e.source ? { error: e.message, source: e.source, row: e.row, field: e.field, code: e.code } : { error: msg, usage }) + "\n");
+  const detail = e.source ? { error: e.message, source: e.source, row: e.row ?? null, field: e.field ?? null, code: e.code } : { error: msg, usage };
+  if (e.source && (e.code === "ROW_LIMIT" || e.code === "FILE_LIMIT")) {
+    if (e.code === "ROW_LIMIT") detail.error += " The free preview accepts up to 250 data rows per CSV.";
+    detail.freeSample = freeHelp;
+    if (e.overBoth) detail.error += " This file also exceeds the offline edition's 32 MiB limit. Remove unnecessary columns first.";
+    else {
+      detail.offline = offlineHelp;
+      detail.pricing = "https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline";
+    }
+  }
+  process.stderr.write(JSON.stringify(detail) + "\n");
   process.exitCode = 2;
 }
