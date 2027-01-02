@@ -22,9 +22,11 @@
 
 [Agent Skill Exchange 操作示例](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md)展示了同一顾客有两笔订单时的核对方法。要按订单区分，请在两份工作副本的 `customer_key` 列填入一致的顾客与订单组合代号。单独增加订单列不会改变匹配结果。
 
-[下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.4.1/recontact-ledger-skill.zip)，或检查仓库里的 [skills/recontact-ledger](skills/recontact-ledger)。将解压后的单个 `recontact-ledger` 文件夹放入客户端本地技能目录，保留内部结构。没有安装钩子或常驻服务。在仓库根目录可核对 [Agent 脚本校验值](agent-sha256.txt)。
+[下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.5.0/recontact-ledger-skill.zip)，或检查仓库里的 [skills/recontact-ledger](skills/recontact-ledger)。将解压后的单个 `recontact-ledger` 文件夹放入客户端本地技能目录，保留内部结构。没有安装钩子或常驻服务。在仓库根目录可核对 [Agent 脚本校验值](agent-sha256.txt)。
 
-技能和本机复核命令使用相同的计算规则。技能只返回汇总，拒绝 `--pairs` 参数，输出中不带购买链接。运行自带样例时，请以技能文件夹为工作目录。使用业务数据时，由操作人指定私有的本机导出目录作为工作目录，再用绝对路径调用技能脚本。两份 UTF-8 的 `.csv` 普通文件须在该目录或子目录下。请避开链接文件、共享目录和并发改动。工作目录不能是文件系统根目录。这项检查只限制脚本的文件读取，无法限制助手的其他权限。
+技能和本机复核命令使用相同的匹配规则。**从 0.5 版开始，Agent 技能对业务数据只提供区间，样本太少会隐藏整份结果。** 技能拒绝 `--pairs` 参数，输出中不带购买链接。运行自带样例时，请以技能文件夹为工作目录。使用业务数据时，由操作人指定私有的本机导出目录作为工作目录，再用绝对路径调用技能脚本。两份 UTF-8 的 `.csv` 普通文件须在该目录或子目录下。请避开链接文件、共享目录和并发改动。工作目录不能是文件系统根目录。这项检查只限制脚本的文件读取，无法限制助手的其他权限。
+
+默认要求有候选复联和无候选复联两组各至少有 5 个只出现在该组的客户键。可用 `--min-keys 10` 提高门槛。同一个人可能对应多个键，键数不能直接当作人数。隐藏结果表示无法披露，不能按零计算，也不要交叉比较重叠样本来推算明细。公开模拟样例使用文档给出的截止时间和时薪时仍可精确复算。小批量业务数据可在获授权的本机使用[独立复核命令](REVIEW.md)。请勿在聊天里分享明细或私有合计。
 
 [试算四条工单的后续成本](https://recontact-ledger.friendlyden8.chatgpt.site/zh?src=github)，看人工复核如何改变结果。
 

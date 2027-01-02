@@ -80,12 +80,12 @@ test("file and row limits, missing fields and decoding failures never disclose i
  const dir=fixture(t),a=join(dir,"resolved.csv"),b=join(dir,"followup.csv");
  const h=cases.split(/\r?\n/)[0];
  function make(n){return [h,...Array.from({length:n},(_,i)=>"CASEFORCHECK"+i+",KEYFORCHECK,Refund,2026-10-01T00:00:00Z,0.99")].join("\n")}
- writeFileSync(a,make(250));assert.equal(run(dir,{ok:true}).summary.complete,250);
+ writeFileSync(a,make(250));assert.equal(run(dir,{ok:true}).status,"withheld");assert.equal(run(dir,{ok:true,entry:consoleCLI}).summary.complete,250);
  writeFileSync(a,make(251));
  const e=run(dir);assert.equal(e.code,"ROW_LIMIT");assert.match(e.freeSample,/both files/);
  const start=h+","+Array.from({length:40},(_,i)=>"extra"+i).join(",")+"\nCASEFORCHECK,KEYFORCHECK,Refund,2026-10-01T00:00:00Z,1,"+("x".repeat(53000)+",").repeat(39);
  const exact=start+"x".repeat(2097152-start.length-1)+"\n";
- writeFileSync(a,exact);assert.equal(run(dir,{ok:true}).summary.complete,1);
+ writeFileSync(a,exact);assert.equal(run(dir,{ok:true}).status,"withheld");assert.equal(run(dir,{ok:true,entry:consoleCLI}).summary.complete,1);
  truncateSync(a,2097153);assert.equal(run(dir).code,"FILE_LIMIT");
  writeFileSync(a,cases);
  truncateSync(b,2097153);assert.equal(run(dir).code,"FILE_LIMIT");

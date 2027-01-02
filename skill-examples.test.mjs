@@ -8,7 +8,7 @@ test('discovery metadata names the task, version, consent and local limits',()=>
   const description=md.match(/^description: (.+)$/m)?.[1];
   assert.ok(description&&description.length<=1024);
   for (const phrase of ['support tickets','repeat contacts','AI support','customer support','follow-up cost'])assert.ok(description.includes(phrase));
-  assert.match(md,/version: "0\.4\.1"/);
+  assert.match(md,/version: "0\.5\.0"/);
   assert.match(md,/250 data rows, 2 MiB and 256 columns/);
   assert.match(md,/Never send files, visit checkout or buy on the operator's behalf/);
 });
