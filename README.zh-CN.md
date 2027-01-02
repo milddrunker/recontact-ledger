@@ -1,12 +1,14 @@
 # Recontact Ledger
 
-[English](README.md) · [浏览器交互版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#review) · [字段说明](https://recontact-ledger.friendlyden8.chatgpt.site/method) · [Agent 操作说明](AGENT-GUIDE.md)
+**核对 AI 客服结案后的重复联系。** 把 AI 结案记录和后续人工工单放在一起，看看哪些客户又找了人工、这些工单用了多少时间。
+
+[English](README.md) · [浏览器交互版](https://recontact-ledger.friendlyden8.chatgpt.site/zh?src=github) · [字段说明](https://recontact-ledger.friendlyden8.chatgpt.site/method) · [Agent 操作说明](AGENT-GUIDE.md)
 
 周一，客服 AI 将退款咨询标记为已解决。周五，顾客又打了电话。电话记录保存在另一套系统里。怎么知道 AI 处理之后还有多少人工工作？
 
 这个免费命令行工具在本机读取两份已去标识的 CSV，找出可能属于同一问题的后续联系，输出汇总 JSON。代码可直接检查，无需安装依赖、登录或设置 API 密钥。
 
-**每份 CSV 不超过 250 条数据时，可先免费核对。** 如果批量更大，或需要保存判断、下次继续复核，[49 美元买断的离线版](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline)每份 CSV 最多支持 10 万条数据。建议先用下方样例验证方法。
+**每份 CSV 不超过 250 条数据时，可先免费核对。** 如果批量更大，或需要保存判断、下次继续复核，[49 美元买断的离线版](https://recontact-ledger.friendlyden8.chatgpt.site/pricing?src=github#offline)每份 CSV 最多支持 10 万条数据。建议先用下方样例验证方法。
 
 **[复跑 24、48、72 小时的同顾客双订单样例](field-test/README.md)**。合成数据里，同一位顾客有两笔订单。按顾客代号看，24 小时内有 15 分钟人工工作。换用两边共用的顾客和订单组合代号，就能排除另一笔订单。检查示例和脚本后运行 `node field-test/verify.mjs ./recontact-preview.mjs`。
 
@@ -20,7 +22,7 @@
 
 [Agent Skill Exchange 操作示例](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md)展示了同一顾客有两笔订单时的核对方法。要按订单区分，请在两份工作副本的 `customer_key` 列填入一致的顾客与订单组合代号。单独增加订单列不会改变匹配结果。
 
-[下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.4.0/recontact-ledger-skill.zip)，或检查仓库里的 [skills/recontact-ledger](skills/recontact-ledger)。将解压后的单个 `recontact-ledger` 文件夹放入客户端本地技能目录，保留内部结构。没有安装钩子或常驻服务。在仓库根目录可核对 [Agent 脚本校验值](agent-sha256.txt)。
+[下载独立技能包](https://github.com/milddrunker/recontact-ledger/releases/download/v0.4.1/recontact-ledger-skill.zip)，或检查仓库里的 [skills/recontact-ledger](skills/recontact-ledger)。将解压后的单个 `recontact-ledger` 文件夹放入客户端本地技能目录，保留内部结构。没有安装钩子或常驻服务。在仓库根目录可核对 [Agent 脚本校验值](agent-sha256.txt)。
 
 技能和本机复核命令使用相同的计算规则。技能只返回汇总，拒绝 `--pairs` 参数，输出中不带购买链接。运行自带样例时，请以技能文件夹为工作目录。使用业务数据时，由操作人指定私有的本机导出目录作为工作目录，再用绝对路径调用技能脚本。两份 UTF-8 的 `.csv` 普通文件须在该目录或子目录下。请避开链接文件、共享目录和并发改动。工作目录不能是文件系统根目录。这项检查只限制脚本的文件读取，无法限制助手的其他权限。
 
@@ -55,7 +57,7 @@ node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/foll
 | 待核记录若全部相关，额外人工成本 | 48.80 | 20.00 |
 | AI 费用加已确认的人工成本 | 15.84 | 39.84 |
 
-[网页示例](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#review)带有[三条演示判断](sample/decisions.json)。两条相关共计 30 分钟，一条无关耗时 6 分钟，另外两条共 25 分钟待复核。[复核结果](sample/reviewed.json)可以用来对照。所有数字都是演示数据。
+[网页示例](https://recontact-ledger.friendlyden8.chatgpt.site/zh?src=github)带有[三条演示判断](sample/decisions.json)。两条相关共计 30 分钟，一条无关耗时 6 分钟，另外两条共 25 分钟待复核。[复核结果](sample/reviewed.json)可以用来对照。所有数字都是演示数据。
 
 ## 输入和设置
 
@@ -72,12 +74,12 @@ node recontact-preview.mjs --resolved sample/resolved.csv --followup sample/foll
 
 先挑少量顾客代号，**两份导出都保留这些代号的全部记录**，沿用原数据截止时间。假设同一位顾客的同一个问题先后两次结案，相隔 24 小时，第二次结案 1 小时后又来电。漏掉第二次结案，来电就可能被算成第一次结案后 25 小时。切勿各取前 250 行直接比对。汇报时注明抽样范围，不要把结果外推到全部顾客。
 
-容量超限时，标准错误输出会给出免费抽样办法。如需处理整批文件，请先核对[离线版限制和购买条件](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline)。缺少共同代号、日期无效或导出不完整时，付费无法修复数据。命令不会联网或自动打开浏览器。
+容量超限时，标准错误输出会给出免费抽样办法。如需处理整批文件，请先核对[离线版限制和购买条件](https://recontact-ledger.friendlyden8.chatgpt.site/pricing?src=github#offline)。缺少共同代号、日期无效或导出不完整时，付费无法修复数据。命令不会联网或自动打开浏览器。
 
 ## 使用限制
 
 免费命令行每份文件最多 250 条数据、2 MiB 和 256 列，只输出汇总、警告和解释。退出码 0 表示计算完成，2 表示输入有问题。先确认数据覆盖是否充分。没找到后续联系依然可能存在漏数，找到联系也不能直接证明多收费。客服系统可能未导出纯 AI 工单、人工分钟数或可映射的顾客代号。
 
-需要调整列映射或逐对确认时，可用[免费浏览器版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github)。[离线版](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline)一次性 49 美元，供一个人或一家机构内部使用。每份 CSV 最多 10 万行、32 MiB，可保存复核结果并导出完整报告。结账时请填写 ChatGPT 登录邮箱，使用同一邮箱[领取 ZIP](https://recontact-ledger.friendlyden8.chatgpt.site/delivery)。下载后的应用和命令行工具均可离线使用。详见[许可条款](https://recontact-ledger.friendlyden8.chatgpt.site/terms)和[退款说明](https://recontact-ledger.friendlyden8.chatgpt.site/refund)。
+需要调整列映射或逐对确认时，可用[免费浏览器版](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github)。[离线版](https://recontact-ledger.friendlyden8.chatgpt.site/pricing?src=github#offline)一次性 49 美元，供一个人或一家机构内部使用。每份 CSV 最多 10 万行、32 MiB，可保存复核结果并导出完整报告。结账时请填写 ChatGPT 登录邮箱，使用同一邮箱[领取 ZIP](https://recontact-ledger.friendlyden8.chatgpt.site/delivery)。下载后的应用和命令行工具均可离线使用。详见[许可条款](https://recontact-ledger.friendlyden8.chatgpt.site/terms)和[退款说明](https://recontact-ledger.friendlyden8.chatgpt.site/refund)。
 
 [使用许可](LICENSE.md) · [反馈与隐私](SECURITY.md)。公开报告问题请只提供合成示例，切勿提交真实客服记录。

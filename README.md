@@ -1,12 +1,14 @@
 # Recontact Ledger
 
+**Measure repeat contacts after AI support.** Compare a list of AI resolutions with later support tickets, then review the staff time behind each possible match.
+
 [中文版](README.zh-CN.md) · [Interactive review](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github#review) · [Field guide](https://recontact-ledger.friendlyden8.chatgpt.site/method) · [Agent instructions](AGENT-GUIDE.md)
 
 A support bot closes a refund request on Monday. The customer calls on Friday. The call lives in a different system. How much human work happened after the AI marked the request resolved?
 
 Use this free, dependency-free Node.js command to find candidate repeat contacts across two de-identified CSV files. It runs locally, reads only the two paths you provide and prints aggregate JSON. Review the source before running it. No account, API key or package installation is needed.
 
-**Start free with up to 250 rows per CSV.** If you review larger batches or need to save decisions between sessions, the [US $49 one-time offline edition](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline) handles up to 100,000 rows per CSV. Try the sample below before buying.
+**Start free with up to 250 rows per CSV.** If you review larger batches or need to save decisions between sessions, the [US $49 one-time offline edition](https://recontact-ledger.friendlyden8.chatgpt.site/pricing?src=github#offline) handles up to 100,000 rows per CSV. Try the sample below before buying.
 
 **[Try a 24/48/72-hour follow-up check](field-test/README.md)** · One customer has two orders. At 24 hours, matching by customer flags 15 minutes of work. Matching by the shared order key rules it out. Use `node field-test/verify.mjs ./recontact-preview.mjs` after inspecting both files. All examples are synthetic.
 
@@ -20,7 +22,7 @@ Use this free, dependency-free Node.js command to find candidate repeat contacts
 
 For a customer with two orders, follow the [Agent Skill Exchange walkthrough](https://github.com/agentskillexchange/skills/blob/main/skills/review-support-recontacts/SKILL.md). To compare by order, put the same pseudonymous customer-and-order key in `customer_key` in both working copies. Adding a separate order column leaves the match unchanged.
 
-[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.4.0/recontact-ledger-skill.zip) or inspect [skills/recontact-ledger](skills/recontact-ledger). Extract the single `recontact-ledger` folder into the client's local skills directory, keeping its subfolders. No install hook or service runs. [Verify the agent script](agent-sha256.txt) from the repository root.
+[Download the standalone skill](https://github.com/milddrunker/recontact-ledger/releases/download/v0.4.1/recontact-ledger-skill.zip) or inspect [skills/recontact-ledger](skills/recontact-ledger). Extract the single `recontact-ledger` folder into the client's local skills directory, keeping its subfolders. No install hook or service runs. [Verify the agent script](agent-sha256.txt) from the repository root.
 
 The Skill and the local review CLI use the same calculations. The Skill returns aggregates only, rejects `--pairs` and keeps sales links out of its output. Run the bundled example from the Skill folder. For real data, have the operator select a private export directory as the working directory and pass the absolute path to the Skill script. Use ordinary UTF-8 `.csv` files inside that directory. Avoid linked files, shared folders and concurrent changes. The working directory cannot be a filesystem root. This file check does not sandbox the agent.
 
@@ -72,12 +74,12 @@ Use unique, case-sensitive IDs. Identical duplicates collapse, conflicts stop th
 
 Keep **all rows for the same small set of customer keys in both exports**, with the original data cutoff. Suppose the same person had two closures 24 hours apart and a call one hour later. Dropping the second closure can make that call appear to follow the first one by 25 hours. Never take the first 250 rows of each file independently. Report the sampled scope and avoid extrapolating to all customers.
 
-A capacity error on stderr includes a free sampling option. For larger batches, check the [offline limits and purchase terms](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline). A purchase cannot repair missing keys, invalid dates or incomplete exports. The CLI never sends data or opens a browser.
+A capacity error on stderr includes a free sampling option. For larger batches, check the [offline limits and purchase terms](https://recontact-ledger.friendlyden8.chatgpt.site/pricing?src=github#offline). A purchase cannot repair missing keys, invalid dates or incomplete exports. The CLI never sends data or opens a browser.
 
 ## Limits and scope
 
 Each file is limited to 250 data rows, 2 MiB and 256 columns. The preview returns the aggregate, warnings and method notes. Exit code 0 indicates a completed calculation, 2 indicates an error. Review warnings before interpreting results. No visible recontact cannot establish success. A recontact cannot establish an incorrect bill. Help desk exports can omit AI-only tickets, human labor time or consistent identity fields.
 
-Use the free [browser review](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github) to map columns, inspect IDs and confirm cases manually. The [offline edition](https://recontact-ledger.friendlyden8.chatgpt.site/pricing#offline) is US $49 once for one person or organization. It supports up to 100,000 rows and 32 MiB per CSV, saved decisions and full report exports. Use the same email at checkout and at ChatGPT sign-in to [retrieve the ZIP](https://recontact-ledger.friendlyden8.chatgpt.site/delivery). The downloaded app and CLI work offline. See [license terms](https://recontact-ledger.friendlyden8.chatgpt.site/terms) and [refunds](https://recontact-ledger.friendlyden8.chatgpt.site/refund).
+Use the free [browser review](https://recontact-ledger.friendlyden8.chatgpt.site/?src=github) to map columns, inspect IDs and confirm cases manually. The [offline edition](https://recontact-ledger.friendlyden8.chatgpt.site/pricing?src=github#offline) is US $49 once for one person or organization. It supports up to 100,000 rows and 32 MiB per CSV, saved decisions and full report exports. Use the same email at checkout and at ChatGPT sign-in to [retrieve the ZIP](https://recontact-ledger.friendlyden8.chatgpt.site/delivery). The downloaded app and CLI work offline. See [license terms](https://recontact-ledger.friendlyden8.chatgpt.site/terms) and [refunds](https://recontact-ledger.friendlyden8.chatgpt.site/refund).
 
 [Use terms](LICENSE.md) · [Security and feedback](SECURITY.md). Please use synthetic examples when reporting bugs. No real ticket data in issues.
